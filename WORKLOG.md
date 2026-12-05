@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-05 — Dependabot #60 fast-xml-parser 패치 (보안 bump)
+
+신규 Dependabot 알림 #60 (fast-xml-parser, medium, 패치 5.12.1). 의존 사슬은 `@astrojs/rss@4.0.19` → `fast-xml-parser 5.12.0` (2026-11-11 일괄 bump 때 5.12.0으로 올렸던 것). 최신 `@astrojs/rss@4.0.20`이 `fast-xml-parser ^5.12.1`을 쓰므로 overrides 없이 상위 패키지만 범프: package.json `@astrojs/rss ^4.0.18`→`^4.0.20`, lockfile에서 fast-xml-parser 5.12.1로 해결 확인. `pnpm run build` green, 111 pages. 커밋 `984acc9` 푸시 완료 (main = 프로덕션 배포, 다니엘 지시). 알림 #60은 푸시 시점 open — Dependabot 재스캔에서 종료될 것으로 봄. 환경 메모: VM에 pnpm이 없어 `npm install -g pnpm@11.1.1`로 재설치했고, pnpm 도구 디렉터리(`~/.local/share/pnpm`)의 gid 65534 때문에 chown EPERM이 나서 `chown -R 0:0` 후 동작.
+
 ## 2026-11-20 — e2e 복구, 저장소 정리 (사이트 출력 변경 없음)
 
 - `pnpm run test:e2e` 복구: Astro 7은 에이전트 환경(`AI_AGENT`)에서 dev 서버를 백그라운드로 띄워 Playwright가 "exited early"로 본다. `playwright.config.ts`가 `astro dev --ignore-lock`으로 포그라운드 실행. chromium은 `pnpm exec playwright install chromium` 한 번 필요.
