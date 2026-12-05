@@ -18,7 +18,7 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^7.0.0",
-    "@astrojs/rss": "^4.0.18",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.3",
     "@toonstrip/astro": "^0.1.13",
     "@toonstrip/pack-comic-chat": "^0.1.1",
