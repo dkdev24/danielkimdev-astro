@@ -80,7 +80,7 @@ const altHref = getLocalizedPath(currentPath, getAltLocale(lang));
 			<ThemeToggle lang={lang} />
 			{
 				KIT_FORM_ID !== '' && (
-					<Button variant="primary" size="sm" href={`${getLocalizedPath('/', lang)}#subscribe`}>
+					<Button variant="primary" size="sm" class="cobalt-nav__subscribe" href={`${getLocalizedPath('/', lang)}#subscribe`}>
 						{useTranslations(lang)('subscribe.button')}
 					</Button>
 				)
@@ -291,6 +291,21 @@ const altHref = getLocalizedPath(currentPath, getAltLocale(lang));
 	}
 	@media (max-width: 62rem) {
 		.cobalt-nav__links {
+			display: none;
+		}
+	}
+	/* Phone widths: the actions row alone is ~454px min-content (brand + ⌘K pill +
+	   GitHub + locale + theme + Subscribe), which forced a 454px layout viewport on
+	   a 375px phone and pushed the consent banner below the fold. Icon-only ⌘K, and
+	   GitHub/Subscribe hidden (Subscribe stays reachable via the homepage section). */
+	@media (max-width: 30rem) {
+		.cobalt-nav__brand {
+			white-space: nowrap;
+			flex-shrink: 0;
+		}
+		.cobalt-nav__cmdk kbd,
+		.cobalt-nav__icon,
+		.cobalt-nav__subscribe {
 			display: none;
 		}
 	}
