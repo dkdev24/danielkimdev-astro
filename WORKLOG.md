@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-09 — 전화 너비 헤더 수정 (CobaltHeader 액션 행)
+
+basecamp 점검 후속(다니엘 지시 "fix the found issues"). 375px 디바이스 에뮬레이션(시스템 Chrome + Playwright)으로 6개 사이트의 GA 동의 배너·전화 너비를 확인했는데, 이 사이트만 `innerWidth`가 454로 확장됐다: CobaltHeader 액션 행(브랜드 + ⌘K 필 + GitHub + 언어 + 테마 + Subscribe 버튼)의 min-content가 ~454px라 레이아웃 뷰포트가 넓어지고, 고정 하단 동의 배너가 접지 아래(상단 661~792px)로 밀렸다. 수정(`src/components/CobaltHeader.astro`): `@media (max-width: 30rem)`에서 브랜드 nowrap+shrink 금지, ⌘K kbd 숨김(아이콘만), GitHub 아이콘과 Subscribe 버튼 숨김(Subscribe는 홈페이지 구독 섹션에서 도달 가능), Button에 `cobalt-nav__subscribe` 클래스 부여. 검증: `pnpm build` green(111 pages), 로컬 빌드를 375px 에뮬레이션으로 재측정해 `innerWidth` 375 확인. 동의 배너는 `Consent.astro`가 프로덕션 호스트에서만 열리므로 로컬에서는 안 보이고, 배포 후 프로덕션에서 재확인 필요(e2e는 이 맥에 Playwright 브라우저 미설치라 실행하지 않음).
+
 ## 2026-12-05 — Dependabot #60 fast-xml-parser 패치 (보안 bump)
 
 신규 Dependabot 알림 #60 (fast-xml-parser, medium, 패치 5.12.1). 의존 사슬은 `@astrojs/rss@4.0.19` → `fast-xml-parser 5.12.0` (2026-11-11 일괄 bump 때 5.12.0으로 올렸던 것). 최신 `@astrojs/rss@4.0.20`이 `fast-xml-parser ^5.12.1`을 쓰므로 overrides 없이 상위 패키지만 범프: package.json `@astrojs/rss ^4.0.18`→`^4.0.20`, lockfile에서 fast-xml-parser 5.12.1로 해결 확인. `pnpm run build` green, 111 pages. 커밋 `984acc9` 푸시 완료 (main = 프로덕션 배포, 다니엘 지시). 알림 #60은 푸시 시점 open — Dependabot 재스캔에서 종료될 것으로 봄. 환경 메모: VM에 pnpm이 없어 `npm install -g pnpm@11.1.1`로 재설치했고, pnpm 도구 디렉터리(`~/.local/share/pnpm`)의 gid 65534 때문에 chown EPERM이 나서 `chown -R 0:0` 후 동작.
