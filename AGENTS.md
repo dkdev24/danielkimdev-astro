@@ -4,7 +4,7 @@ Daniel Kim's personal site and blog — an Astro static site, bilingual (EN/KO),
 
 The full build brief lives in [`dev-references/astro-site-prd.md`](dev-references/astro-site-prd.md). **Read it before doing substantive work** — it covers goals, information architecture, i18n model, design system, content schemas (Astro content collections + Zod), tech stack, and priority tags (P0 → P1 → P2). When a decision is ambiguous, prefer the simplest Astro-native approach and leave a `TODO(daniel):` comment rather than inventing facts.
 
-Blog post drafts are voice/content-final before they ever reach this repo — Daniel drafts them in a separate LLM-wiki project (through `daniel-writing-style` + a `draft-review-kit`). Publishing runs **from that wiki project's own session**, writing directly into this repo's `src/content/blog/{en,ko}/`; no session is started here and there is no staging folder. **Do not run `daniel-writing-style` in this project for first-draft authoring** — turning a wiki-project draft into a live post here is a mechanical schema/format conversion, not an editing pass. Follow [`dev-references/wiki-to-site-publishing.md`](dev-references/wiki-to-site-publishing.md) for the field-by-field mapping, tag/series rules, and cleanup checklist. **Exception:** a retroactive audit of already-published posts against a *changed* skill version, run only when Daniel explicitly asks — the wiki project has no way to re-verify content it no longer holds as a draft. See WORKLOG 2026-08-20 for the precedent.
+Blog posts are final before they reach this repo: Daniel drafts them in a separate LLM-wiki project, and publishing runs **from that project's own session**, writing directly into `src/content/blog/{en,ko}/` (no staging folder here). **Do not run `daniel-writing-style` in this project for first-draft authoring**; turning a draft into a live post is a mechanical schema/format conversion. Follow [`dev-references/wiki-to-site-publishing.md`](dev-references/wiki-to-site-publishing.md). **Exception:** a retroactive audit of published posts against a *changed* skill version, only when Daniel explicitly asks (precedent: WORKLOG 2026-08-20).
 
 ## Session continuity
 
@@ -31,7 +31,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 
 ## Testing & browser debugging
 
-The Playwright **MCP server is intentionally removed** — driving a browser live via MCP burns tokens because a full DOM/accessibility snapshot is sent back on every turn. See [`dev-references/web-browser-test.md`](dev-references/web-browser-test.md) for the rationale and strategies.
+The Playwright **MCP server is intentionally removed** (a full DOM snapshot every turn burns tokens); see [`dev-references/web-browser-test.md`](dev-references/web-browser-test.md).
 
 **Rule: never test UIs by agentic browser driving. Write standalone Playwright specs and run them locally.**
 
@@ -44,36 +44,7 @@ The Playwright **MCP server is intentionally removed** — driving a browser liv
 
 ## Tool usage
 
-### Fetching web content
-Use the **defuddle CLI** to retrieve content from URLs — it strips navigation, ads, and clutter and returns clean markdown, saving tokens vs. raw HTML.
-
-```bash
-defuddle parse <url> --md
-```
-
-If not installed: `npm install -g defuddle`
-
-### Converting documents to markdown
-Use the **markitdown CLI** to convert PDFs, Word docs, spreadsheets, PowerPoints, images, and other non-text formats to markdown before processing them.
-
-```bash
-markitdown <file>
-```
-
-If not installed: `pip install markitdown`
-
-### Install missing tools before use
-If either CLI is not on `PATH`, install it first (commands above), then proceed. Do not fall back to WebFetch or raw file reads when the appropriate CLI is available.
-
-## Documentation
-
-Full documentation: https://docs.astro.build
-
-Consult these guides before working on related tasks:
-
-- [Adding pages, dynamic routes, or middleware](https://docs.astro.build/en/guides/routing/)
-- [Working with Astro components](https://docs.astro.build/en/basics/astro-components/)
-- [Using React, Vue, Svelte, or other framework components](https://docs.astro.build/en/guides/framework-components/)
-- [Adding or managing content](https://docs.astro.build/en/guides/content-collections/)
-- [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
-- [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
+- **Web content:** `defuddle parse <url> --md` (install: `npm install -g defuddle`).
+- **PDF, Office, images to markdown:** `markitdown <file>` (install: `pip install markitdown`).
+- If either CLI is not on `PATH`, install it first. Do not fall back to WebFetch or raw file reads when the CLI is available.
+- Astro docs: https://docs.astro.build. Check the relevant guide before work on routing, content collections, framework components, styling or i18n.
