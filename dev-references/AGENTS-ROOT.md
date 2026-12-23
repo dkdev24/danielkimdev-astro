@@ -1,6 +1,8 @@
 # Root-level instructions (draft — staged here, lives at the parent-workspace level)
 
-> **This file is not active yet.** It's staged in this repo (`dev-references/AGENTS-ROOT.md`) so
+> **Superseded.** The live parent-folder instructions are the basecamp `AGENTS.md` one level above this repo. Kept as history; do not follow or copy it out.
+>
+> **Original note: this file is not active yet.** It's staged in this repo (`dev-references/AGENTS-ROOT.md`) so
 > it gets version history and rides along on git syncing this repo already has. Once the shared
 > parent folder (containing this repo and the wiki project as siblings) is actually set up, copy
 > (or symlink, same-OS devices) this file out to `<parent-folder>/CLAUDE.md` (or `AGENTS.md` —

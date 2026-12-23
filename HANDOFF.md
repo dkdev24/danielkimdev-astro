@@ -45,5 +45,5 @@ Daniel Kim's bilingual (EN/KO) personal site & blog — Astro static site on Clo
 ## Conventions / gotchas
 
 - Dev server: `astro dev --background`. UI testing: Playwright specs in `tests/e2e/*.spec.ts` `pnpm run test:e2e` works again (2026-11-20: Playwright starts `astro dev --ignore-lock`, since Astro 7 daemonizes the dev server under an agent; needs `pnpm exec playwright install chromium` once; 32 specs pass). `astro preview` rejects other Host headers.
-- `CLAUDE.md` is a symlink to `AGENTS.md` — edit `AGENTS.md`.
+- `CLAUDE.md` only imports `AGENTS.md` (`@AGENTS.md`; was a symlink until 2026-12-23, broken on Windows) — edit `AGENTS.md`.
 - Publishing (as of 2026-08-21) runs from the wiki project's own session, straight into `src/content/blog/` — mechanical schema conversion per [`dev-references/wiki-to-site-publishing.md`](dev-references/wiki-to-site-publishing.md). Picking up a new `@toonstrip/astro` release: [`dev-references/toonstrip-sync.md`](dev-references/toonstrip-sync.md).

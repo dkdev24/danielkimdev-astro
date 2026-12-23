@@ -38,7 +38,7 @@ The Playwright **MCP server is intentionally removed** — driving a browser liv
 - Specs live in `tests/e2e/*.spec.ts`; config is `playwright.config.ts` (chromium, `baseURL` `http://localhost:4321`, auto-starts `astro dev --ignore-lock`, reuses a running one).
 - Run with `pnpm run test:e2e` (compact `line` reporter) or `pnpm run test:e2e:ui` for the interactive runner.
 - Only read the spec code and filtered terminal logs — e.g. `pnpm run test:e2e 2>&1 | grep -A 5 -i error`. Don't pull raw DOM/HTML into context.
-- For visual/layout checks, prefer native Computer Use (screenshots) over sifting CSS/HTML; browsers are granted at "read" tier, so use the claude-in-chrome MCP for any clicking/typing.
+- Exception, visual/layout checks only: prefer native Computer Use (screenshots) over sifting CSS/HTML; browsers are granted at "read" tier, so use the claude-in-chrome MCP for any clicking/typing.
 - Keep assertions generic (status + title + visible heading) for smoke coverage; tighten per-page when testing a specific feature.
 - Run `/clear` or `/compact` when switching between unrelated UI tasks so stale browser snapshots aren't resubmitted.
 
