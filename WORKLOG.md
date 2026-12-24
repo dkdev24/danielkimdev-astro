@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-24 — 새 글: Qwen4 vs Qwen3.8 (EN/KO)
+
+`qwen4-vs-qwen38-l40s-agentic-test` 발행. L40S 48GB 한 장에서 두 모델을 코딩 작업 4개로 비교한 글이며, 서버 전환 후 확인한 내용과 vLLM 시험 결과까지 포함. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인. 후속 글 `muse-glimmer-vs-qwen4-l40s`가 이어서 발행 예정.
+
 ## 2026-12-09 — 전화 너비 헤더 수정 (CobaltHeader 액션 행)
 
 basecamp 점검 후속(다니엘 지시 "fix the found issues"). 375px 디바이스 에뮬레이션(시스템 Chrome + Playwright)으로 6개 사이트의 GA 동의 배너·전화 너비를 확인했는데, 이 사이트만 `innerWidth`가 454로 확장됐다: CobaltHeader 액션 행(브랜드 + ⌘K 필 + GitHub + 언어 + 테마 + Subscribe 버튼)의 min-content가 ~454px라 레이아웃 뷰포트가 넓어지고, 고정 하단 동의 배너가 접지 아래(상단 661~792px)로 밀렸다. 수정(`src/components/CobaltHeader.astro`): `@media (max-width: 30rem)`에서 브랜드 nowrap+shrink 금지, ⌘K kbd 숨김(아이콘만), GitHub 아이콘과 Subscribe 버튼 숨김(Subscribe는 홈페이지 구독 섹션에서 도달 가능), Button에 `cobalt-nav__subscribe` 클래스 부여. 검증: `pnpm build` green(111 pages), 로컬 빌드를 375px 에뮬레이션으로 재측정해 `innerWidth` 375 확인. 동의 배너는 `Consent.astro`가 프로덕션 호스트에서만 열리므로 로컬에서는 안 보이고, 배포 후 프로덕션에서 재확인 필요(e2e는 이 맥에 Playwright 브라우저 미설치라 실행하지 않음).
