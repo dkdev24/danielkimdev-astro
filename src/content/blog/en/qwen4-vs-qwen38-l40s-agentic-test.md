@@ -107,7 +107,7 @@ vLLM was faster at prefill but about 40% slower at decoding. By default it loads
 
 On the same hardware, Qwen4-35B-A3B was much faster than my old setup and about as accurate on small coding tasks. If you run a similar server, I think it's worth the download. But every task here was a small problem with a few files, and I can't say the same would hold for long tool-calling sessions in a large repository. Try it on a few of your own tasks before you switch.
 
-Less than ten days after I moved to Qwen4, Meta released Muse Glimmer 1.5, a model of about the same size. I cover that comparison in the next post.
+Less than ten days after I moved to Qwen4, Meta released Muse Glimmer 1.5, a model of about the same size. I cover that comparison in [the next post](/blog/muse-glimmer-vs-qwen4-l40s/).
 
 ### References
 
