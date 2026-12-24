@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-24 — 새 글: Qwen4 vs Qwen3.8 (EN/KO)
+
+`qwen4-vs-qwen38-l40s-agentic-test` 발행. L40S 48GB 한 장에서 두 모델을 코딩 작업 4개로 비교한 글이며, 서버 전환 후 확인한 내용과 vLLM 시험 결과까지 포함. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인. 후속 글 `muse-glimmer-vs-qwen4-l40s`가 이어서 발행 예정.
+
 ## 2026-12-24 — 새 글 `open-image-models-one-gpu` (EN/KO)
 
 - 오픈 이미지 모델 5개를 L40S 한 장에서 시험한 결과. 원고는 `daniel-writing-style`로 쓰고 `draft-review-kit`의 dev-edit, eli5, guardrails, line-edit(EN) 순서로 검토. 태그 `ai-llm`, `solopreneur`.
