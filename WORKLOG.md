@@ -4,6 +4,11 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-24 — `open-image-models-one-gpu`에 시험 이미지 추가 (EN/KO)
+
+- 시험 출력 이미지로 비교 그림 3장(선장 장면 4개 모델, 편집 전후, 참조 이미지 장면) 추가. 파일은 `src/content/blog/en/open-image-models-*.jpg`, KO는 `../en/`로 참조.
+- 이미지와 대조해 본문 정정: 해군 모자 오류는 klein만이 아니라 Qwen-Image-2512의 여러 장면과 Z-Image-Turbo에서도 나옴.
+
 ## 2026-12-24 — 새 글: Muse Glimmer 1.5 vs Qwen4 (EN/KO)
 
 `muse-glimmer-vs-qwen4-l40s` 발행. Qwen4 글의 후속으로, 같은 llama.cpp 빌드에서 코딩 작업 6개를 3회씩 돌린 비교. Qwen4 글 끝에 후속 글 링크 추가. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인.
