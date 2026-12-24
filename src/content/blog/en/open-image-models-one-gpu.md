@@ -39,7 +39,7 @@ I had five models tested:
 
 ## The slowest model took 100 times longer
 
-The first test was ten scenes from the Odyssey, drawn as flat illustrations in the style of ancient Greek vase painting. Every model got the same prompts and the same seeds (the starting numbers that make a result repeatable). Steps are the passes a model makes to refine noise into an image.
+The first test covered the four generation models, leaving out Qwen-Edit. It was ten scenes from the Odyssey, drawn as flat illustrations in the style of ancient Greek vase painting. All four got the same prompts and the same seeds (the starting numbers that make a result repeatable). Steps are the passes a model makes to refine noise into an image.
 
 | Model | Steps | Time per image | Peak VRAM |
 |---|---|---|---|
