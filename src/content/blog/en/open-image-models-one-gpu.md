@@ -50,7 +50,12 @@ The first test covered the four generation models, leaving out Qwen-Edit. It was
 
 These times leave out downloading and loading the model. Qwen-Image-2512 had its main network reduced to 8-bit so it would fit in 48GB.
 
-Z-Image-Turbo followed the flat style most cleanly. But in the scene where lightning splits a ship's mast, it left out both the split mast and the sailors in the water. klein drew richer lines and borders, then saw the words "captain" and "sailor" and dressed ancient Greeks in modern naval caps and coats. Qwen-Image-2512 had the most texture and period detail, and it still drew one modern naval captain.
+Z-Image-Turbo followed the flat style most cleanly. But in the scene where lightning splits a ship's mast, it left out both the split mast and the sailors in the water. klein drew richer lines and borders, and Qwen-Image-2512 had the most texture and period detail.
+
+The shared mistake was the clothes. The prompts said "captain" and "sailor", and klein put ancient Greeks in modern naval caps and coats. Qwen-Image-2512 did it too, and Z-Image-Turbo put naval caps on some of its figures. In the captain scene below, only FLUX.1-schnell avoided the cap, and it drew him from behind.
+
+![Four versions of a ship's captain. The klein and Qwen-Image-2512 captains wear modern naval caps and coats, the Z-Image-Turbo one wears a tunic with a naval cap, and the FLUX.1-schnell one stands with his back turned in a robe.](./open-image-models-captain.jpg)
+*The same prompt and seed on all four models. The prompt asked for a captain at a ship's bow in ancient Greek vase-painting style.*
 
 If a 160-second wait doesn't get rid of mistakes like that, it's more practical to make several images with a fast model and pick one. For base art, Z-Image-Turbo came out ahead.
 
@@ -66,6 +71,9 @@ The edits started from Wizard of Oz scenes made with Z-Image-Turbo. There were t
 - Turn the scene into night with a full moon and lantern light, and keep the characters, poses and style.
 
 Two scenes in two styles made 8 edits. All 8 followed the instruction and kept the characters and composition. The night versions also gained a lantern, which sometimes ended up in Dorothy's or the Lion's hand.
+
+![Three versions of a watercolor scene with Dorothy, Toto and the Scarecrow. Dorothy's silver shoes turn red in the second, and the third is a moonlit night with a lantern in her hand.](./open-image-models-edits.jpg)
+*Left to right: the original from Z-Image-Turbo, the shoe edit and the night edit.*
 
 Color was the catch. Even when only the shoes were supposed to change, saturation and contrast went up, and the off-white watercolor paper turned pure white. You'd have to match the colors again before mixing edited and unedited images in one story. Flaws in the source also stay. A scene with two Totos still had two after the edit, though nobody asked the model to fix that.
 
@@ -86,6 +94,9 @@ The table counts how many of the 4 images for each scene met the condition.
 | The Scarecrow-on-a-pole scene is correct | 4 | 4 |
 
 klein stayed consistent from one seed to the next, but it drew two Dorothys in some images and left out the gatekeeper. Qwen-Edit filled the roles better and overcrowded the picture. Girls and dogs nobody asked for showed up in the lion scene, and one poppy field got a giant dog.
+
+![Two scenes drawn by klein and Qwen-Edit. At the gate, klein shows only Dorothy and the Scarecrow, while Qwen-Edit adds a gatekeeper in green. In the lion attack, klein draws a second Dorothy and puts a gingham dress on Toto, while Qwen-Edit adds another girl and a spotted dog.](./open-image-models-references.jpg)
+*Top: the Emerald City gate. Bottom: the lion attack. Both models got the same references and seed.*
 
 Some of this comes from how the test was designed. The poppy prompt names the Lion and the Tin Woodman, but neither one's reference image was passed in. Every prompt also said "do not add other main characters," which conflicts with a scene that needs a gatekeeper who has no reference. So I wouldn't treat this table as the best these models can do.
 
