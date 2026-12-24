@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-24 — 새 글: Claude 클라우드 프로젝트에서 로컬 컴퓨터 사용 (EN/KO)
+
+`claude-cloud-project-local-computer` 발행. 클라우드 세션의 폴더 접근과 리모트 컨트롤을 비교하고 권한 문제를 다룬 글. 제품 관련 내용은 2026-12-24 기준 Claude Code 문서로 확인. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인.
+
 ## 2026-12-24 — `open-image-models-one-gpu`에 시험 이미지 추가 (EN/KO)
 
 - 시험 출력 이미지로 비교 그림 3장(선장 장면 4개 모델, 편집 전후, 참조 이미지 장면) 추가. 파일은 `src/content/blog/en/open-image-models-*.jpg`, KO는 `../en/`로 참조.
