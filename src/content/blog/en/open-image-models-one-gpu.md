@@ -19,7 +19,7 @@ draft: false
 
 **Good fit:** you want to make illustrations for a story or a game yourself with open models.
 
-**Keep in mind:** these are small tests with one to four images per condition. Claude judged the December 22-23 images by eye, so don't read this as a formal benchmark.
+**Keep in mind:** these are small tests with at most four images per condition. Claude judged the December 22-23 images by eye, so don't read this as a formal benchmark.
 
 I run a side project called [What If Classics](https://whatifclassics.com), which turns classic novels into stories where you choose what happens next. One story needs dozens of illustrations, and the main character has to keep the same face and clothes in all of them. That's much harder than getting one good-looking picture.
 
@@ -31,11 +31,11 @@ Everything ran on one AWS [g6e.xlarge](https://aws.amazon.com/ec2/instance-types
 
 I had five models tested:
 
-- [FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) is a small model that accepts reference images. It's the one my server uses now.
+- [FLUX.2-klein-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B) (klein below) is a small model that accepts reference images. It's the one my server uses now.
 - [FLUX.1-schnell](https://huggingface.co/black-forest-labs/FLUX.1-schnell) is a fast model from the previous generation, and takes text only.
 - [Z-Image-Turbo](https://huggingface.co/Tongyi-MAI/Z-Image-Turbo) is another fast text-to-image model.
 - [Qwen-Image-2512](https://huggingface.co/Qwen/Qwen-Image-2512) is a large model that takes many more steps per image.
-- [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) edits an existing image, or builds a new scene from reference images.
+- [Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) (Qwen-Edit below) edits an existing image, or builds a new scene from reference images.
 
 ## The slowest model took 100 times longer
 
@@ -50,7 +50,7 @@ The first test was ten scenes from the Odyssey, drawn as flat illustrations in t
 
 These times leave out downloading and loading the model. Qwen-Image-2512 had its main network reduced to 8-bit so it would fit in 48GB.
 
-Z-Image-Turbo followed the flat style most cleanly. But in the scene where lightning splits a ship's mast, it left out both the split mast and the sailors in the water. FLUX.2-klein drew richer lines and borders, then saw the words "captain" and "sailor" and dressed ancient Greeks in modern naval caps and coats. Qwen-Image-2512 had the most texture and period detail, and it still drew one modern naval captain.
+Z-Image-Turbo followed the flat style most cleanly. But in the scene where lightning splits a ship's mast, it left out both the split mast and the sailors in the water. klein drew richer lines and borders, then saw the words "captain" and "sailor" and dressed ancient Greeks in modern naval caps and coats. Qwen-Image-2512 had the most texture and period detail, and it still drew one modern naval captain.
 
 If a 160-second wait doesn't get rid of mistakes like that, it's more practical to make several images with a fast model and pick one. For base art, Z-Image-Turbo came out ahead.
 
@@ -93,7 +93,7 @@ Some of this comes from how the test was designed. The poppy prompt names the Li
 
 A character can look right and still have a broken body. On December 12, before this comparison, klein had made 68 illustrations for the Odyssey. Some of them looked fine shrunk down on an overview sheet and turned out to have anatomy errors at full size.
 
-So Qwen4, running locally with image input, checked the 57 images with people in them one at a time at full size. It found defects in 24, about 42%. They clustered in people lying down, tangled crowds, and hands.
+So Qwen4, a language model with image input that I host on a separate GPU server, checked the 57 images with people in them one at a time at full size. It found defects in 24, about 42%. They clustered in people lying down, tangled crowds, and hands.
 
 The reference images were one suspect. Five of the worst scenes were made again with the same prompts and seeds and no references, and 4 of the 5 still had defects. One had a detached head. At least for these scenes, dropping the references wasn't the fix.
 
@@ -116,7 +116,7 @@ A few prompt rules came out of this too:
 
 1. **Describe only the characters in the scene.** When every prompt carried every description, the witch wore the Scarecrow's clothes and a lion wore Dorothy's dress.
 2. **Use one character per reference image, on a plain background.** A long style description drowns out the plain-background instruction, and the decoration then leaks into the next scene.
-3. **Pass a reference for every character you name.** A neutral pose works better. The Scarecrow's reference had him on his pole, and he often kept his arms out in other scenes.
+3. **Pass a reference for every character you name.** A neutral pose works better. The Scarecrow's reference had him on his pole, and Qwen-Edit often kept his arms out in other scenes.
 
 I haven't tested all of these rules together yet, so I don't know how much proper references would improve the scenes.
 
