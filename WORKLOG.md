@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-24 — 새 글: Muse Glimmer 1.5 vs Qwen4 (EN/KO)
+
+`muse-glimmer-vs-qwen4-l40s` 발행. Qwen4 글의 후속으로, 같은 llama.cpp 빌드에서 코딩 작업 6개를 3회씩 돌린 비교. Qwen4 글 끝에 후속 글 링크 추가. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인.
+
 ## 2026-12-24 — 새 글: Qwen4 vs Qwen3.8 (EN/KO)
 
 `qwen4-vs-qwen38-l40s-agentic-test` 발행. L40S 48GB 한 장에서 두 모델을 코딩 작업 4개로 비교한 글이며, 서버 전환 후 확인한 내용과 vLLM 시험 결과까지 포함. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인. 후속 글 `muse-glimmer-vs-qwen4-l40s`가 이어서 발행 예정.
