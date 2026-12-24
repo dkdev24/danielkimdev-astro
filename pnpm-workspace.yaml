@@ -10,3 +10,5 @@ allowBuilds:
 overrides:
   # css-select/svgo pin css-what 7.0.0 (CVE-2026-141399, Dependabot #62/#63).
   css-what: ^8.1.0
+  parse5: ^8.1.1
+  domutils: ^4.1.0
