@@ -56,12 +56,12 @@ I'd describe both tasks as "connecting my MacBook," but they work differently.
 | | Cloud session using a folder | Thread running through Remote Control |
 |---|---|---|
 | Where the session runs | In the cloud | On your computer |
-| How it connects | Claude desktop app | Claude desktop app, or `claude remote-control` in a terminal |
+| How it connects | Claude desktop app | Claude desktop app or a terminal |
 | Tools and settings | The cloud environment, plus files and commands on your computer when needed | Your computer's CLIs, MCP servers and Claude Code settings |
 | If the computer sleeps | The session stays, but can't reach local files or tools | The thread pauses |
 | What I used it for | Finding images and editing the post | Checking AWS and fixing docs |
 
-The desktop app is required for the first one. For the second, a terminal works too.
+The desktop app is required for the first one. For the second, running `claude remote-control` in a terminal works too.
 
 One thing didn't match the documentation. The [official docs](https://code.claude.com/docs/en/claude-code-on-the-web#use-a-folder-on-your-computer-from-a-cloud-session) describe the first option for sessions you start yourself outside a project. It worked in my project thread anyway. Since that isn't documented yet, I can't say whether it will work for every account.
 
