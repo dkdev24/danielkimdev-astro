@@ -4,6 +4,11 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-25 — `@toonstrip/astro` 0.1.13 → 0.1.17
+
+- toonstrip 0.16.1~0.18.1 반영: 팩 파일 URL에 버전 추가(캐시된 옛 그림 방지), 팩 파일 병렬 로딩, 이름 있는 포즈, 캐릭터 접촉(`target`)과 효과. element 0.1.15, core/schema 0.3.0으로 버전이 하나씩만 설치됨.
+- 검증: `astro check` 오류 0, 빌드 정상. `grues-in-comic-beta` 스트립(EN/KO, 너비 1280/375px, 캔버스 363×309와 343×292)이 업데이트 전과 픽셀 단위로 동일.
+
 ## 2026-12-24 — 새 글: Claude 클라우드 프로젝트에서 로컬 컴퓨터 사용 (EN/KO)
 
 `claude-cloud-project-local-computer` 발행. 클라우드 세션의 폴더 접근과 리모트 컨트롤을 비교하고 권한 문제를 다룬 글. 제품 관련 내용은 2026-12-24 기준 Claude Code 문서로 확인. `astro check` 오류 0, 빌드 정상, 요약 카드 적용 확인.
