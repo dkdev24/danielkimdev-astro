@@ -4,6 +4,10 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-29 Post: Odyssey illustration trials (EN/KO)
+
+- Published `odyssey-image-trials` (5 images in `blog/en/`), converted from my-llm-wiki per `wiki-to-site-publishing.md`, on Daniel's order. `astro check` 0 errors, build 121 pages, 375px check: no overflow, no broken images.
+
 ## 2026-12-25 — `@toonstrip/astro` 0.1.13 → 0.1.17
 
 - toonstrip 0.16.1~0.18.1 반영: 팩 파일 URL에 버전 추가(캐시된 옛 그림 방지), 팩 파일 병렬 로딩, 이름 있는 포즈, 캐릭터 접촉(`target`)과 효과. element 0.1.15, core/schema 0.3.0으로 버전이 하나씩만 설치됨.
