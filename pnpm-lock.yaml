@@ -23,8 +23,8 @@ importers:
         specifier: ^3.7.3
         version: 3.7.4
       '@toonstrip/astro':
-        specifier: ^0.1.17
-        version: 0.1.17(astro@7.4.8(@types/node@24.13.3)(esbuild@0.28.2)(yaml@2.9.1))
+        specifier: ^0.1.18
+        version: 0.1.18(astro@7.4.8(@types/node@24.13.3)(esbuild@0.28.2)(yaml@2.9.1))
       '@toonstrip/pack-comic-chat':
         specifier: ^0.1.1
         version: 0.1.1
@@ -936,16 +936,16 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@toonstrip/astro@0.1.17':
-    resolution: {integrity: sha512-/ZpTkhe+TNXBb361BjawvpbF+FnskUNwfHLvvXvKs+mB/RKqKQvXZOPRSan4PSnR8noZzEtZyrDn2ytZnF6s2g==}
+  '@toonstrip/astro@0.1.18':
+    resolution: {integrity: sha512-AgEtWHeOXMfND2pqb5+6KXym2lNfOrwN8KNYy93vvRTJhnVsuS0xKxilegEy/B/7OCz4BJVqCF2O4O4N2uSsQg==}
     peerDependencies:
       astro: ^7.0.0
 
-  '@toonstrip/core@0.3.0':
-    resolution: {integrity: sha512-WBbHbHBjHLDvDbeMOzR9ReqXm/CZFU81mQDMyHCjWkPJE/QgyEkR9RLto+f6zGZLh0gV+5ERlre1N5TW3WtGlg==}
+  '@toonstrip/core@0.3.1':
+    resolution: {integrity: sha512-F0+mJhulUxoDsF/g/HdNW7wvZ2OEh4U7c0RYZ/IrFxJ3K8HxHtm5yJTMrgYyIVoyI9rzNyGkoN1uEvdW1ihfuw==}
 
-  '@toonstrip/element@0.1.15':
-    resolution: {integrity: sha512-tzK7QfeD1MvavNN+OiUOKtH1VKBkiQIqJkurP1B9MbBXmiEO+A4a1fM/TSSRXuj4sxR7uLivbLDcUUVJOivpQA==}
+  '@toonstrip/element@0.1.16':
+    resolution: {integrity: sha512-TtkhkkBIGQ/iu7+L4dj//SoTqMatt9za+RUmdQGMx+efOlCvaUXK5t+oLwFtq3EnFzM6uZ7uV33a4EfRtxOwqg==}
 
   '@toonstrip/pack-comic-chat@0.1.1':
     resolution: {integrity: sha512-ozvB3eoYm/Mv8Mk7otCSCpPpM4X5V0mHHWCNI6bOUyESL2Cy8rh9oS/wxb6kpqtIA0bBVKHM9A1fswMiIz1vPg==}
@@ -3251,18 +3251,18 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@toonstrip/astro@0.1.17(astro@7.4.8(@types/node@24.13.3)(esbuild@0.28.2)(yaml@2.9.1))':
+  '@toonstrip/astro@0.1.18(astro@7.4.8(@types/node@24.13.3)(esbuild@0.28.2)(yaml@2.9.1))':
     dependencies:
-      '@toonstrip/element': 0.1.15
+      '@toonstrip/element': 0.1.16
       astro: 7.4.8(@types/node@24.13.3)(esbuild@0.28.2)(yaml@2.9.1)
 
-  '@toonstrip/core@0.3.0':
+  '@toonstrip/core@0.3.1':
     dependencies:
       '@toonstrip/schema': 0.3.0
 
-  '@toonstrip/element@0.1.15':
+  '@toonstrip/element@0.1.16':
     dependencies:
-      '@toonstrip/core': 0.3.0
+      '@toonstrip/core': 0.3.1
       '@toonstrip/schema': 0.3.0
 
   '@toonstrip/pack-comic-chat@0.1.1': {}
