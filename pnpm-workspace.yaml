@@ -12,3 +12,6 @@ overrides:
   css-what: ^8.1.0
   parse5: ^8.1.1
   domutils: ^4.1.0
+  # wrangler/cf pin ws 8.21.0 (Dependabot #68/#69); js-yaml via @astrojs/mdx (#66).
+  ws: ^8.23.4
+  js-yaml: ^4.3.3
