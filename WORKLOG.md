@@ -4,6 +4,11 @@
 > For the *current* state and what to do next, see [`HANDOFF.md`](HANDOFF.md) instead.
 > At the end of each session, add an entry here and refresh `HANDOFF.md`.
 
+## 2026-12-31 — `@toonstrip/astro` 0.1.17 → 0.1.18
+
+- toonstrip 0.19.0 반영: 셰이더 배경 지원(이 사이트에서는 아직 사용하지 않음). element 0.1.16, core 0.3.1, schema 0.3.0으로 버전이 하나씩만 설치됨. `@toonstrip/pack-comic-chat`은 0.1.1 유지.
+- 검증: `astro check` 오류 0, 빌드 121 pages, e2e 32개 통과. 빌드 결과는 `grues-in-comic-beta`(EN/KO)와 스트립 JS만 바뀜. 스트립(EN/KO, 너비 1280/375px, 캔버스 363×309와 343×292)이 업데이트 전과 픽셀 단위로 동일.
+
 ## 2026-12-29 Post: Odyssey illustration trials (EN/KO)
 
 - Published `odyssey-image-trials` (5 images in `blog/en/`), converted from my-llm-wiki per `wiki-to-site-publishing.md`, on Daniel's order. `astro check` 0 errors, build 121 pages, 375px check: no overflow, no broken images.
